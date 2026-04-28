@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Mantida apenas UMA instância da fonte Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#859585",
+                        "on-tertiary": "#293235",
+                        "secondary-container": "#0068ed",
+                        "background": "#131313",
+                        "on-primary-fixed": "#00210b",
+                        "tertiary-container": "#c1cace",
+                        "surface-tint": "#00e475",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed-variant": "#00429b",
+                        "surface-variant": "#353534",
+                        "tertiary-fixed-dim": "#bfc8cc",
+                        "on-background": "#e5e2e1",
+                        "secondary-fixed-dim": "#b0c6ff",
+                        "primary-fixed": "#62ff96",
+                        "outline-variant": "#3b4a3d",
+                        "on-primary-fixed-variant": "#005226",
+                        "on-error": "#690005",
+                        "surface-container": "#201f1f",
+                        "surface-container-highest": "#353534",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#006d35",
+                        "secondary-fixed": "#d9e2ff",
+                        "primary-container": "#00e676",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary": "#002d6e",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#00612e",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#3f484c",
+                        "surface-bright": "#393939",
+                        "on-tertiary-container": "#4c5559",
+                        "on-surface-variant": "#bacbb9",
+                        "tertiary": "#dde6ea",
+                        "on-secondary-fixed": "#001945",
+                        "on-primary": "#003918",
+                        "surface": "#131313",
+                        "on-tertiary-fixed": "#141d20",
+                        "secondary": "#b0c6ff",
+                        "inverse-surface": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#dbe4e8",
+                        "surface-container-low": "#1c1b1b",
+                        "primary": "#75ff9e",
+                        "primary-fixed-dim": "#00e475",
+                        "on-secondary-container": "#f2f3ff",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-dim": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "margin": "32px",
+                        "xl": "64px",
+                        "base": "8px",
+                        "md": "24px",
+                        "sm": "12px",
+                        "lg": "40px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Space Grotesk"],
+                        "body-lg": ["Manrope"],
+                        "label-sm": ["Manrope"],
+                        "display-lg": ["Space Grotesk"],
+                        "title-lg": ["Manrope"],
+                        "body-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-lg": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .cyan-glow {
+            box-shadow: 0 20px 40px -15px rgba(0, 230, 118, 0.15);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary selection:text-on-primary">
+
+    <!-- TopNavBar - Ícones de conta/escola removidos -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-[#0A0A0A]/80 backdrop-blur-xl border-b border-white/5 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+        <div class="flex justify-between items-center px-10 h-16 w-full max-w-screen-2xl mx-auto">
+            <div class="text-lg font-bold text-[#00E676] tracking-widest uppercase font-['Space_Grotesk']">
+                Ester Maria (UnDF)
+            </div>
+            <div class="hidden md:flex items-center gap-base">
+                <!-- Navegação corrigida: substituído '#' pelos links reais -->
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-[#00E676] border-b-2 border-[#00E676] pb-1 cursor-pointer active:opacity-70 transition-all duration-300"
+                    href="index.html">Home</a>
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-gray-400 hover:text-[#00E676] px-4 cursor-pointer active:opacity-70 transition-all duration-300"
+                    href="entalpia.html">Entalpia</a>
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-gray-400 hover:text-[#00E676] px-4 cursor-pointer active:opacity-70 transition-all duration-300"
+                    href="gibbs.html">Gibbs</a>
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-gray-400 hover:text-[#00E676] px-4 cursor-pointer active:opacity-70 transition-all duration-300"
+                    href="proteinas.html">Proteínas</a>
+            </div>
+            <!-- Bloco de ícones account_circle e school foi removido -->
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-xl px-margin max-w-screen-2xl mx-auto min-h-screen">
+
+        <!-- Hero Section - Tag "Academic Portal v1.0" removida -->
+        <header class="mb-xl text-center md:text-left">
+            <h1 class="font-display-lg text-display-lg text-on-surface mb-xs tracking-tight">
+                Química e Bioquímica <br class="hidden md:block" /> <span class="text-primary-container">Aplicada à
+                    Nutrição</span>
+            </h1>
+            <p class="font-title-lg text-title-lg text-on-surface-variant max-w-2xl opacity-80">
+                Material de estudo – Ester Maria (UnDF).
+            </p>
+        </header>
+
+        <!-- Bento Grid Navigation -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+
+            <!-- Featured Topic: Entalpia - Tornado clicável como card de navegação -->
+            <a href="entalpia.html" class="md:col-span-8 group cursor-pointer block no-underline">
+                <div
+                    class="glass-card rounded-xl overflow-hidden h-full flex flex-col md:flex-row cyan-glow hover:border-primary/30 transition-all duration-500">
+                    <div class="md:w-1/2 relative h-64 md:h-full overflow-hidden">
+                        <img class="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 opacity-60 group-hover:opacity-100"
+                            alt="Close-up of clinical lab equipment with green glowing chemicals"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwRfgmYROPZgRODmP3tUwd-oElJuUs7sAO03JIH_lRoxnId0BJX_718AtwzOJNvr1hAD0UfwbtY9ULNp9_79zu_jQwbhYxfErr8S3_ObkmDiw_uozs0IV-U4L5QGehnQPGLPmNcrUuLXD6uwbqwp83n48Og8XzzAcQrua1phuIvAXPmtdOXz9MmHI5MMWmkPXlkVVpv6415kJkUwLUsI-WQ3kmngZ0GQuqeBEzjR7G0NUDKMxqO2HpVialBOmO9dCl-sBevlDmU64" />
+                        <div class="absolute inset-0 bg-gradient-to-r from-surface/80 to-transparent md:block hidden">
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 p-lg flex flex-col justify-center">
+                        <div class="flex items-center gap-base mb-sm">
+                            <span class="material-symbols-outlined text-primary-container">thermostat</span>
+                            <span
+                                class="text-label-sm font-label-sm text-outline uppercase tracking-widest">Termodinâmica</span>
+                        </div>
+                        <h2 class="font-headline-md text-headline-md mb-sm">Entalpia</h2>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                            Análise do conteúdo calorífico em sistemas biológicos sob pressão constante. Fundamentos do
+                            balanço energético nutricional.
+                        </p>
+                        <div
+                            class="w-fit flex items-center gap-sm bg-primary-container text-on-primary-container px-md py-sm rounded-lg font-bold hover:brightness-110 active:scale-95 transition-all">
+                            EXPLORAR MÓDULO
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                        </div>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Gibbs Free Energy - Card clicável navegável -->
+            <a href="gibbs.html" class="md:col-span-4 group cursor-pointer block no-underline">
+                <div
+                    class="glass-card rounded-xl p-lg h-full flex flex-col border-white/5 hover:border-secondary-container/50 transition-all duration-500">
+                    <div
+                        class="bg-secondary-container/10 w-12 h-12 rounded-lg flex items-center justify-center mb-md border border-secondary-container/20 group-hover:bg-secondary-container group-hover:text-white transition-all">
+                        <span class="material-symbols-outlined">bolt</span>
+                    </div>
+                    <span
+                        class="text-label-sm font-label-sm text-outline uppercase tracking-widest mb-xs">Espontaneidade</span>
+                    <h2 class="font-title-lg text-title-lg mb-sm">Energia Livre de Gibbs</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant flex-grow">
+                        Critérios de espontaneidade para reações metabólicas e o conceito de ΔG em vias bioquímicas.
+                    </p>
+                    <!-- Removido o texto "8 LIVES" e ícone de tendência -->
+                </div>
+            </a>
+
+            <!-- Proteins Intro - Card clicável navegável -->
+            <a href="proteinas.html" class="md:col-span-4 group cursor-pointer block no-underline">
+                <div
+                    class="glass-card rounded-xl p-lg h-full flex flex-col border-white/5 hover:border-primary/50 transition-all duration-500">
+                    <div
+                        class="bg-primary/10 w-12 h-12 rounded-lg flex items-center justify-center mb-md border border-primary/20 group-hover:bg-primary group-hover:text-on-primary transition-all">
+                        <span class="material-symbols-outlined">grain</span>
+                    </div>
+                    <span
+                        class="text-label-sm font-label-sm text-outline uppercase tracking-widest mb-xs">Macronutrientes</span>
+                    <h2 class="font-title-lg text-title-lg mb-sm">Introdução às Proteínas</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant">
+                        Estrutura primária, secundária e terciária. O papel fundamental dos aminoácidos na síntese
+                        tecidual.
+                    </p>
+                    <div class="mt-md flex gap-xs">
+                        <span
+                            class="px-2 py-1 rounded bg-surface-container-highest text-[10px] text-on-surface-variant font-bold uppercase">Clínico</span>
+                        <span
+                            class="px-2 py-1 rounded bg-surface-container-highest text-[10px] text-on-surface-variant font-bold uppercase">Biológico</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Card: Questionário final -->
+            <div class="md:col-span-8 group cursor-pointer">
+                <div
+                    class="glass-card rounded-xl p-lg h-full flex flex-col justify-center border-white/5 hover:border-primary/40 transition-all duration-500">
+
+                    <div class="flex items-center gap-base mb-sm">
+                        <span class="material-symbols-outlined text-primary">quiz</span>
+                        <span class="text-label-sm font-label-sm text-outline uppercase tracking-widest">
+                            Avaliação Final
+                        </span>
+                    </div>
+
+                    <h2 class="font-title-lg text-title-lg mb-sm">
+                        Questionário de Fixação
+                    </h2>
+
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-md">
+                        Após concluir os módulos, responda o questionário para testar seu entendimento e consolidar o
+                        aprendizado em Química e Bioquímica aplicada à Nutrição.
+                    </p>
+
+                    <div class="flex items-center gap-sm text-primary font-bold">
+                        RESPONDER QUESTIONÁRIO
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Technical Summary Card removido completamente (Próximos Seminários, Weekly Progress etc.) -->
+            <!-- Nenhum elemento de dashboard, progresso ou métricas foi mantido -->
+
+        </div>
+
+        <!-- Academic Formula Section (preservada na íntegra, sem alterações nos conteúdos) -->
+        <section class="mt-xl grid md:grid-cols-2 gap-gutter items-center">
+            <div class="order-2 md:order-1">
+                <img class="rounded-xl grayscale opacity-50 border border-white/10 cyan-glow"
+                    alt="Scientific laboratory background with blurred glassware and soft teal lighting"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrTl3Qh0xoO-tw88K8BZK0iUoFgNQDFuqiv62k6H-EVBmAFIRN8Nw0EfBNfBPJxsx0oBOL8fqt-wsP2v9njIiEJFsCosWxk09ngZL_qg304vKFoL8h1ycgaH9HO4J7beAQiQDhz6w-JqIQYyBWLYxL1zqnUpEaewL8F_8o0cgDsI3SJu-AaDwvb-adGvubnMzUe_vIM3KXJIgHxwgcO-7V4W8xC4pf9RuGIwAvjP-EfunDiltb4Mh5q2i2POd6Ua_JCVr42WdxGQU" />
+            </div>
+            <div class="order-1 md:order-2 space-y-md">
+                <h3 class="font-display-lg text-headline-md text-on-surface tracking-tight">Metodologia Científica
+                    Aplicada</h3>
+                <p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                    Minha abordagem une os fundamentos da físico-química com a prática clínica nutricional para te
+                    guiar, Ester Maria, nos seus estudos.
+                    Eu organizo e traduzo esses conceitos de forma aplicada, para que cada prescrição dietética faça
+                    sentido dentro dos princípios termodinâmicos rigorosos que sustentam a ciência da nutrição.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer - Links corrigidos para navegação consistente -->
+    <footer class="bg-[#0A0A0A] w-full py-12 px-10 border-t border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 max-w-screen-2xl mx-auto">
+            <div class="flex flex-col items-center md:items-start">
+                <div class="text-sm font-semibold text-[#00E676] mb-2 font-['Space_Grotesk']">
+                    Ester Maria — Universidade do Distrito Federal
+
+                </div>
+                <div class="font-['Space_Grotesk'] text-xs uppercase tracking-widest text-gray-600">
+                    © 2024 Ester Maria - Nutrição UnDF.
+                </div>
+            </div>
+
+        </div>
+    </footer>
+</body>
+
+</html>

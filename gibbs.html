@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#859585",
+                        "on-tertiary": "#293235",
+                        "secondary-container": "#0068ed",
+                        "background": "#131313",
+                        "on-primary-fixed": "#00210b",
+                        "tertiary-container": "#c1cace",
+                        "surface-tint": "#00e475",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed-variant": "#00429b",
+                        "surface-variant": "#353534",
+                        "tertiary-fixed-dim": "#bfc8cc",
+                        "on-background": "#e5e2e1",
+                        "secondary-fixed-dim": "#b0c6ff",
+                        "primary-fixed": "#62ff96",
+                        "outline-variant": "#3b4a3d",
+                        "on-primary-fixed-variant": "#005226",
+                        "on-error": "#690005",
+                        "surface-container": "#201f1f",
+                        "surface-container-highest": "#353534",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#006d35",
+                        "secondary-fixed": "#d9e2ff",
+                        "primary-container": "#00e676",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary": "#002d6e",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#00612e",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#3f484c",
+                        "surface-bright": "#393939",
+                        "on-tertiary-container": "#4c5559",
+                        "on-surface-variant": "#bacbb9",
+                        "tertiary": "#dde6ea",
+                        "on-secondary-fixed": "#001945",
+                        "on-primary": "#003918",
+                        "surface": "#131313",
+                        "on-tertiary-fixed": "#141d20",
+                        "secondary": "#b0c6ff",
+                        "inverse-surface": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#dbe4e8",
+                        "surface-container-low": "#1c1b1b",
+                        "primary": "#75ff9e",
+                        "primary-fixed-dim": "#00e475",
+                        "on-secondary-container": "#f2f3ff",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-dim": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "margin": "32px",
+                        "xl": "64px",
+                        "base": "8px",
+                        "md": "24px",
+                        "sm": "12px",
+                        "lg": "40px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Space Grotesk"],
+                        "body-lg": ["Manrope"],
+                        "label-sm": ["Manrope"],
+                        "display-lg": ["Space Grotesk"],
+                        "title-lg": ["Manrope"],
+                        "body-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-lg": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+        }
+        .glass-card {
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .energy-gradient-hot {
+            background: linear-gradient(135deg, rgba(255, 87, 34, 0.1) 0%, rgba(10, 10, 10, 0) 100%);
+        }
+        .energy-gradient-cold {
+            background: linear-gradient(135deg, rgba(0, 230, 118, 0.1) 0%, rgba(10, 10, 10, 0) 100%);
+        }
+    </style>
+</head>
+<body class="font-body-md selection:bg-primary selection:text-on-primary">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 bg-[#0A0A0A]/80 backdrop-blur-xl border-b border-white/5 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+        <div class="flex justify-between items-center px-10 h-16 w-full max-w-screen-2xl mx-auto">
+            <div class="text-lg font-bold text-[#00E676] tracking-widest uppercase font-['Space_Grotesk']">
+                Ester Maria (UnDF)
+            </div>
+            <div class="hidden md:flex items-center gap-base">
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-gray-400 hover:text-[#00E676] px-4 cursor-pointer active:opacity-70 transition-all duration-300" href="index.html">Home</a>
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-gray-400 hover:text-[#00E676] px-4 cursor-pointer active:opacity-70 transition-all duration-300" href="entalpia.html">Entalpia</a>
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-[#00E676] border-b-2 border-[#00E676] pb-1 cursor-pointer active:opacity-70 transition-all duration-300" href="gibbs.html">Gibbs</a>
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-gray-400 hover:text-[#00E676] px-4 cursor-pointer active:opacity-70 transition-all duration-300" href="proteinas.html">Proteínas</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-20 px-10 max-w-screen-2xl mx-auto">
+        <!-- Hero Section -->
+        <header class="mb-lg">
+            <div class="grid grid-cols-12 gap-gutter items-center">
+                <div class="col-span-12 lg:col-span-7">
+                    <span class="inline-block px-sm py-xs bg-primary/10 text-primary border border-primary/20 rounded-full font-label-sm text-label-sm mb-sm uppercase tracking-widest">Termodinâmica</span>
+                    <h1 class="font-display-lg text-display-lg text-on-background mb-md">Energia Livre de Gibbs</h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                        Ester, a Energia Livre de Gibbs é uma forma de prever se uma reação química vai acontecer sozinha ou se precisa de energia externa. 
+                        É como um "termômetro de espontaneidade" do corpo humano.
+                    </p>
+                    <div class="mt-4 p-4 bg-primary/10 rounded-lg">
+                        <p class="font-body-md text-body-md text-primary-container font-semibold">
+                            Como isso se aplica à nutrição? Ester, a Energia de Gibbs explica por que algumas reações no corpo acontecem naturalmente 
+                            (como a digestão) e outras precisam de "incentivo" (como construir músculos a partir de proteínas).
+                        </p>
+                    </div>
+                </div>
+                <div class="col-span-12 lg:col-span-5 relative">
+                    <div class="glass-card p-lg rounded-xl overflow-hidden relative group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-50"></div>
+                        <div class="relative z-10">
+                            <h3 class="font-headline-md text-headline-md text-primary mb-sm text-2xl text-center">
+                                ΔG = ΔH - TΔS
+                            </h3>
+                            <p class="text-on-surface-variant font-body-md text-body-md text-center leading-relaxed">
+                                ΔG = Energia Livre de Gibbs<br>
+                                ΔH = Variação de Entalpia (calor)<br>
+                                T = Temperatura em Kelvin<br>
+                                ΔS = Variação de Entropia (desordem)
+                            </p>
+                        </div>
+                        <div class="mt-lg flex items-center justify-center gap-sm">
+                            <span class="material-symbols-outlined text-primary" data-icon="calculate">calculate</span>
+                            <span class="font-label-sm text-label-sm uppercase tracking-tighter text-outline">Equação de Gibbs-Helmholtz</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Bento Grid: conceitos principais -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+            
+            <!-- O que é ΔG? -->
+            <div class="md:col-span-6 glass-card rounded-xl p-lg border-l-4 border-primary">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-primary text-3xl">bar_chart</span>
+                    <h2 class="font-headline-md text-headline-md text-xl">O que significa ΔG?</h2>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Ester, ΔG (Delta G) é a Energia Livre de Gibbs. Pense nela como uma "calculadora de espontaneidade".
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    <strong class="text-primary">Se ΔG é negativo (-):</strong> A reação acontece sozinha, libera energia. É como uma bola descendo uma ladeira.
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    <strong class="text-primary">Se ΔG é positivo (+):</strong> A reação NÃO acontece sozinha, precisa receber energia. É como empurrar uma bola ladeira acima.
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    <strong class="text-primary">Se ΔG é igual a 0:</strong> O sistema está em equilíbrio. As reações acontecem nos dois sentidos na mesma velocidade.
+                </p>
+                
+                <div class="mt-3 p-2 bg-primary/10 rounded-lg">
+                    <p class="text-xs text-primary/80">Resumo: ΔG negativo = reação espontânea (libera energia). ΔG positivo = precisa de energia.</p>
+                </div>
+            </div>
+
+            <!-- Relação com Nutrição -->
+            <div class="md:col-span-6 glass-card rounded-xl p-lg border-l-4 border-secondary-container">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-secondary-container text-3xl">nutrition</span>
+                    <h2 class="font-headline-md text-headline-md text-xl">Relação com a Nutrição</h2>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Ester, seu corpo funciona baseado em reações com ΔG negativo e positivo!
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    <strong class="text-secondary-container">Digestão dos alimentos (ΔG negativo):</strong> Quando você come, seu corpo quebra as moléculas dos alimentos. Essa reação libera energia - acontece naturalmente.
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    <strong class="text-secondary-container">Construção de músculos (ΔG positivo):</strong> Para transformar proteínas em músculo, seu corpo PRECISA gastar energia (ATP). Não acontece sozinho.
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    <strong class="text-secondary-container">Equilíbrio metabólico (ΔG = 0):</strong> Quando o corpo está em homeostase, as reações de ganho e perda de energia se equilibram.
+                </p>
+                
+                <div class="mt-3 p-2 bg-secondary-container/10 rounded-lg">
+                    <p class="text-xs text-secondary-container/80">Resumo: Digestão libera energia (ΔG negativo). Construir músculo gasta energia (ΔG positivo).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabela de Espontaneidade -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+            <div class="md:col-span-12 glass-card rounded-xl overflow-hidden">
+                <div class="bg-surface-container-high px-lg py-md border-b border-white/5 flex justify-between items-center">
+                    <h3 class="font-headline-md text-headline-md text-xl">Quando uma reação é espontânea?</h3>
+                    <div class="flex gap-sm">
+                        <span class="px-sm py-xs bg-primary/20 text-primary rounded-full text-xs font-bold uppercase">Tabela resumo</span>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="font-label-sm text-label-sm text-outline border-b border-white/5 bg-surface-container/50">
+                            <tr>
+                                <th class="px-md py-md">Sinal do ΔH</th>
+                                <th class="px-md py-md">Sinal do ΔS</th>
+                                <th class="px-md py-md">Temperatura</th>
+                                <th class="px-md py-md">Sinal do ΔG</th>
+                                <th class="px-md py-md">Resultado</th>
+                            </tr>
+                        </thead>
+                        <tbody class="font-body-md text-body-md divide-y divide-white/5">
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="px-md py-md text-error">Negativo (libera calor)</td>
+                                <td class="px-md py-md text-primary">Positivo (aumenta desordem)</td>
+                                <td class="px-md py-md">Qualquer</td>
+                                <td class="px-md py-md font-bold text-primary">Negativo</td>
+                                <td class="px-md py-md"><span class="bg-primary/10 text-primary px-xs py-1 rounded text-xs">ESPONTÂNEA</span></td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="px-md py-md text-primary">Positivo (absorve calor)</td>
+                                <td class="px-md py-md text-error">Negativo (diminui desordem)</td>
+                                <td class="px-md py-md">Qualquer</td>
+                                <td class="px-md py-md font-bold text-error">Positivo</td>
+                                <td class="px-md py-md"><span class="bg-error/10 text-error px-xs py-1 rounded text-xs">NÃO ESPONTÂNEA</span></td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="px-md py-md text-error">Negativo (libera calor)</td>
+                                <td class="px-md py-md text-error">Negativo (diminui desordem)</td>
+                                <td class="px-md py-md">Baixa</td>
+                                <td class="px-md py-md font-bold text-primary">Negativo</td>
+                                <td class="px-md py-md"><span class="bg-primary/10 text-primary px-xs py-1 rounded text-xs">ESPONTÂNEA</span></td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="px-md py-md text-primary">Positivo (absorve calor)</td>
+                                <td class="px-md py-md text-primary">Positivo (aumenta desordem)</td>
+                                <td class="px-md py-md">Alta</td>
+                                <td class="px-md py-md font-bold text-primary">Negativo</td>
+                                <td class="px-md py-md"><span class="bg-primary/10 text-primary px-xs py-1 rounded text-xs">ESPONTÂNEA</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="p-lg border-t border-white/5">
+                    <p class="text-xs text-outline text-center">
+                        Explicação para a Ester: uma reação é espontânea quando libera calor (ΔH negativo) OU aumenta a desordem (ΔS positivo) - ou os dois juntos.
+                        Em altas temperaturas, mesmo reações que absorvem calor podem acontecer se aumentarem a desordem.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aplicações na Nutrição -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+            
+            <!-- ATP - A moeda de energia -->
+            <div class="md:col-span-6 glass-card rounded-xl p-lg border-l-4 border-primary">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-primary text-3xl">bolt</span>
+                    <h2 class="font-headline-md text-headline-md text-xl">ATP - A moeda de energia do corpo</h2>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Ester, o ATP (trifosfato de adenosina) é a molécula que seu corpo usa para armazenar e transportar energia.
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    <strong class="text-primary">ATP → ADP + Pi (ΔG negativo):</strong> Quando seu corpo quebra ATP, libera energia. Essa energia é usada para:
+                </p>
+                <ul class="space-y-sm mt-2 mb-3">
+                    <li class="flex items-center gap-base text-body-md">
+                        <span class="material-symbols-outlined text-primary scale-75" data-icon="check_circle">check_circle</span>
+                        <span>Contração muscular (exercício físico)</span>
+                    </li>
+                    <li class="flex items-center gap-base text-body-md">
+                        <span class="material-symbols-outlined text-primary scale-75" data-icon="check_circle">check_circle</span>
+                        <span>Transmissão nervosa (pensamento, movimento)</span>
+                    </li>
+                    <li class="flex items-center gap-base text-body-md">
+                        <span class="material-symbols-outlined text-primary scale-75" data-icon="check_circle">check_circle</span>
+                        <span>Síntese de proteínas (construção muscular)</span>
+                    </li>
+                </ul>
+                
+                <div class="mt-3 p-2 bg-primary/10 rounded-lg">
+                    <p class="text-xs text-primary/80">Resumo: ATP é a gasolina do corpo. Quando quebrado, libera energia para tudo que você faz.</p>
+                </div>
+            </div>
+
+            <!-- Reações acopladas -->
+            <div class="md:col-span-6 glass-card rounded-xl p-lg border-l-4 border-secondary-container">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-secondary-container text-3xl">link</span>
+                    <h2 class="font-headline-md text-headline-md text-xl">Reações acopladas</h2>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Ester, reações acopladas é como seu corpo "empurra" reações que precisam de energia (ΔG positivo) usando energia de reações que liberam energia (ΔG negativo).
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    <strong class="text-secondary-container">Exemplo prático:</strong> A digestão de carboidratos libera energia (ΔG negativo). Seu corpo usa essa energia para construir proteínas (ΔG positivo).
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    <strong class="text-secondary-container">Na prática clínica:</strong> Pacientes desnutridos têm pouca energia disponível. Por isso, reações que precisam de energia (como cicatrização) ficam comprometidas.
+                </p>
+                
+                <div class="mt-3 p-2 bg-secondary-container/10 rounded-lg">
+                    <p class="text-xs text-secondary-container/80">Resumo: Seu corpo pega energia de reações que liberam e usa em reações que precisam.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Entendendo Entalpia e Entropia -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+            
+            <!-- ΔH - Entalpia -->
+            <div class="md:col-span-6 glass-card rounded-xl p-lg energy-gradient-hot">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-error text-3xl">local_fire_department</span>
+                    <h2 class="font-headline-md text-headline-md text-xl">ΔH = Entalpia (Calor)</h2>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Ester, a Entalpia mede o calor trocado em uma reação.
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    <strong class="text-error">ΔH negativo:</strong> A reação libera calor. Exemplo: digestão de alimentos.
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    <strong class="text-error">ΔH positivo:</strong> A reação absorve calor. Exemplo: suor evaporando da pele.
+                </p>
+                
+                <div class="mt-3 p-2 bg-error/10 rounded-lg">
+                    <p class="text-xs text-error/80">Resumo: Entalpia = mede se a reação esquenta (ΔH negativo) ou esfria (ΔH positivo).</p>
+                </div>
+            </div>
+
+            <!-- ΔS - Entropia -->
+            <div class="md:col-span-6 glass-card rounded-xl p-lg energy-gradient-cold">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-secondary-container text-3xl">blur_on</span>
+                    <h2 class="font-headline-md text-headline-md text-xl">ΔS = Entropia (Desordem)</h2>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Ester, Entropia mede o grau de desordem de um sistema.
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    <strong class="text-secondary-container">ΔS positivo:</strong> A desordem aumenta. Exemplo: digestão quebrando moléculas grandes em pequenas.
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    <strong class="text-secondary-container">ΔS negativo:</strong> A desordem diminui. Exemplo: construir uma proteína a partir de aminoácidos.
+                </p>
+                
+                <div class="mt-3 p-2 bg-secondary-container/10 rounded-lg">
+                    <p class="text-xs text-secondary-container/80">Resumo: Entropia = mede a bagunça. Natureza gosta de aumentar a desordem (ΔS positivo).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Temperatura e Espontaneidade -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+            <div class="md:col-span-12 glass-card rounded-xl p-lg border-l-4 border-primary">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-primary text-3xl">thermostat</span>
+                    <h2 class="font-headline-md text-headline-md text-xl">Como a Temperatura afeta a Espontaneidade?</h2>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Ester, a Temperatura (T) na fórmula ΔG = ΔH - TΔS é medida em Kelvin. Quanto maior a temperatura, maior o impacto da Entropia.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+                    <div class="p-3 bg-surface-container rounded-lg">
+                        <span class="font-bold text-primary">Em baixas temperaturas:</span>
+                        <p class="text-sm text-on-surface-variant mt-1">O termo TΔS é pequeno. O que manda é o ΔH (calor). Se a reação libera calor, acontece.</p>
+                    </div>
+                    <div class="p-3 bg-surface-container rounded-lg">
+                        <span class="font-bold text-primary">Em altas temperaturas:</span>
+                        <p class="text-sm text-on-surface-variant mt-1">O termo TΔS fica grande. Se aumentar a desordem (ΔS positivo), a reação acontece mesmo que absorva calor.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-3 p-2 bg-primary/10 rounded-lg">
+                    <p class="text-xs text-primary/80">Exemplo na nutrição: Em pacientes com febre (temperatura elevada), as reações metabólicas acontecem de forma diferente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculadora Simuladora -->
+        <section class="glass-card rounded-xl overflow-hidden mb-xl">
+            <div class="bg-surface-container-high px-lg py-md border-b border-white/5 flex justify-between items-center">
+                <h3 class="font-headline-md text-headline-md text-xl">Simulador: Reação é espontânea?</h3>
+                <div class="flex gap-sm">
+                    <span class="px-sm py-xs bg-primary/20 text-primary rounded-full text-xs font-bold uppercase">Ferramenta didática</span>
+                </div>
+            </div>
+            <div class="p-lg">
+                <p class="text-on-surface-variant text-body-md mb-md text-center max-w-2xl mx-auto">
+                    Ester, escolha os valores abaixo para entender como ΔG determina se uma reação é espontânea.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-lg max-w-4xl mx-auto mt-4">
+                    <div>
+                        <label class="block font-label-sm text-label-sm text-outline uppercase mb-xs">ΔH (Entalpia)</label>
+                        <select id="deltaH" class="w-full bg-[#1A1A1A] border-b-2 border-outline/20 focus:border-primary focus:ring-0 text-on-surface p-sm transition-colors">
+                            <option value="-100">Negativo (libera calor) - Ex: -100</option>
+                            <option value="100">Positivo (absorve calor) - Ex: +100</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-label-sm text-label-sm text-outline uppercase mb-xs">ΔS (Entropia)</label>
+                        <select id="deltaS" class="w-full bg-[#1A1A1A] border-b-2 border-outline/20 focus:border-primary focus:ring-0 text-on-surface p-sm transition-colors">
+                            <option value="10">Positivo (aumenta desordem) - Ex: +10</option>
+                            <option value="-10">Negativo (diminui desordem) - Ex: -10</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-label-sm text-label-sm text-outline uppercase mb-xs">Temperatura (Kelvin)</label>
+                        <select id="temperatura" class="w-full bg-[#1A1A1A] border-b-2 border-outline/20 focus:border-primary focus:ring-0 text-on-surface p-sm transition-colors">
+                            <option value="273">Baixa (0°C / 273K)</option>
+                            <option value="298">Ambiente (25°C / 298K)</option>
+                            <option value="310">Corpo humano (37°C / 310K)</option>
+                            <option value="373">Alta (100°C / 373K)</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="calcularDeltaG()" class="w-full h-[46px] bg-primary text-on-primary font-bold uppercase tracking-widest text-xs hover:shadow-[0_0_20px_rgba(0,230,118,0.4)] transition-all">
+                            Calcular ΔG
+                        </button>
+                    </div>
+                </div>
+                <div id="resultadoDeltaG" class="text-center mt-md text-primary font-bold text-lg"></div>
+                <div class="mt-4 p-3 bg-primary/5 rounded-lg text-center">
+                    <p class="text-xs text-primary/80">
+                        Se ΔG negativo: a reação é ESPONTÂNEA (acontece sozinha, libera energia).<br>
+                        Se ΔG positivo: a reação NÃO É ESPONTÂNEA (precisa de energia externa para acontecer).
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#0A0A0A] w-full py-12 px-10 border-t border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 max-w-screen-2xl mx-auto">
+            <div class="flex flex-col items-center md:items-start">
+                <div class="text-sm font-semibold text-[#00E676] mb-2 font-['Space_Grotesk']">
+                    Ester Maria — Universidade do Distrito Federal
+                </div>
+                <div class="font-['Space_Grotesk'] text-xs uppercase tracking-widest text-gray-600">
+                    Material desenvolvido para Ester Maria — Nutrição UnDF
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function calcularDeltaG() {
+            let deltaH = parseFloat(document.getElementById('deltaH').value);
+            let deltaS = parseFloat(document.getElementById('deltaS').value);
+            let temperatura = parseFloat(document.getElementById('temperatura').value);
+            let resultadoDiv = document.getElementById('resultadoDeltaG');
+            
+            let deltaG = deltaH - (temperatura * deltaS / 1000);
+            
+            if (deltaG < 0) {
+                resultadoDiv.innerHTML = 'ΔG = ' + deltaG.toFixed(2) + ' kJ/mol → REAÇÃO ESPONTÂNEA (acontece sozinha, libera energia)';
+                resultadoDiv.className = 'text-center mt-md text-primary font-bold text-lg';
+            } else if (deltaG > 0) {
+                resultadoDiv.innerHTML = 'ΔG = ' + deltaG.toFixed(2) + ' kJ/mol → REAÇÃO NÃO ESPONTÂNEA (precisa de energia externa)';
+                resultadoDiv.className = 'text-center mt-md text-error font-bold text-lg';
+            } else {
+                resultadoDiv.innerHTML = 'ΔG = 0 → SISTEMA EM EQUILÍBRIO';
+                resultadoDiv.className = 'text-center mt-md text-outline font-bold text-lg';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#859585",
+                        "on-tertiary": "#293235",
+                        "secondary-container": "#0068ed",
+                        "background": "#131313",
+                        "on-primary-fixed": "#00210b",
+                        "tertiary-container": "#c1cace",
+                        "surface-tint": "#00e475",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed-variant": "#00429b",
+                        "surface-variant": "#353534",
+                        "tertiary-fixed-dim": "#bfc8cc",
+                        "on-background": "#e5e2e1",
+                        "secondary-fixed-dim": "#b0c6ff",
+                        "primary-fixed": "#62ff96",
+                        "outline-variant": "#3b4a3d",
+                        "on-primary-fixed-variant": "#005226",
+                        "on-error": "#690005",
+                        "surface-container": "#201f1f",
+                        "surface-container-highest": "#353534",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#006d35",
+                        "secondary-fixed": "#d9e2ff",
+                        "primary-container": "#00e676",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary": "#002d6e",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#00612e",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#3f484c",
+                        "surface-bright": "#393939",
+                        "on-tertiary-container": "#4c5559",
+                        "on-surface-variant": "#bacbb9",
+                        "tertiary": "#dde6ea",
+                        "on-secondary-fixed": "#001945",
+                        "on-primary": "#003918",
+                        "surface": "#131313",
+                        "on-tertiary-fixed": "#141d20",
+                        "secondary": "#b0c6ff",
+                        "inverse-surface": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#dbe4e8",
+                        "surface-container-low": "#1c1b1b",
+                        "primary": "#75ff9e",
+                        "primary-fixed-dim": "#00e475",
+                        "on-secondary-container": "#f2f3ff",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-dim": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "margin": "32px",
+                        "xl": "64px",
+                        "base": "8px",
+                        "md": "24px",
+                        "sm": "12px",
+                        "lg": "40px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Space Grotesk"],
+                        "body-lg": ["Manrope"],
+                        "label-sm": ["Manrope"],
+                        "display-lg": ["Space Grotesk"],
+                        "title-lg": ["Manrope"],
+                        "body-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-lg": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+        }
+        .glass-card {
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .energy-gradient-hot {
+            background: linear-gradient(135deg, rgba(255, 87, 34, 0.1) 0%, rgba(10, 10, 10, 0) 100%);
+        }
+        .energy-gradient-cold {
+            background: linear-gradient(135deg, rgba(0, 230, 118, 0.1) 0%, rgba(10, 10, 10, 0) 100%);
+        }
+    </style>
+</head>
+<body class="font-body-md selection:bg-primary selection:text-on-primary">
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-[#0A0A0A]/80 backdrop-blur-xl border-b border-white/5 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+        <div class="flex justify-between items-center px-10 h-16 w-full max-w-screen-2xl mx-auto">
+            <div class="text-lg font-bold text-[#00E676] tracking-widest uppercase font-['Space_Grotesk']">
+                Ester Maria (UnDF)
+            </div>
+            <div class="hidden md:flex items-center gap-base">
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-gray-400 hover:text-[#00E676] px-4 cursor-pointer active:opacity-70 transition-all duration-300"
+                    href="index.html">Home</a>
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-[#00E676] border-b-2 border-[#00E676] pb-1 cursor-pointer active:opacity-70 transition-all duration-300"
+                    href="entalpia.html">Entalpia</a>
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-gray-400 hover:text-[#00E676] px-4 cursor-pointer active:opacity-70 transition-all duration-300"
+                    href="gibbs.html">Gibbs</a>
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-gray-400 hover:text-[#00E676] px-4 cursor-pointer active:opacity-70 transition-all duration-300"
+                    href="proteinas.html">Proteínas</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-20 px-10 max-w-screen-2xl mx-auto">
+        <!-- Hero / Definition Section -->
+        <header class="mb-lg">
+            <div class="grid grid-cols-12 gap-gutter items-center">
+                <div class="col-span-12 lg:col-span-7">
+                    <span class="inline-block px-sm py-xs bg-primary/10 text-primary border border-primary/20 rounded-full font-label-sm text-label-sm mb-sm uppercase tracking-widest">Modulo Termodinamico</span>
+                    <h1 class="font-display-lg text-display-lg text-on-background mb-md">Entalpia (H)</h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                        Ester, entalpia é a medida da energia térmica envolvida em uma reação química. 
+                        Quando uma reação acontece, ela pode liberar calor para o ambiente ou absorver calor do ambiente.
+                        A entalpia serve para quantificar essa troca de energia de forma precisa.
+                    </p>
+                    <div class="mt-4 p-4 bg-primary/10 rounded-lg">
+                        <p class="font-body-md text-body-md text-primary-container font-semibold">
+                            Como isso se aplica à nutricao? Ester, quando voce estuda o valor energetico dos alimentos, esta trabalhando com entalpia. 
+                            Cada alimento que voce consome tem uma quantidade de energia armazenada nas suas ligacoes quimicas. 
+                            Seu corpo "quebra" essas ligacoes e aproveita a energia liberada. A entalpia é a ferramenta que os nutricionistas usam para medir isso.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-span-12 lg:col-span-5 relative">
+                    <div class="glass-card p-lg rounded-xl overflow-hidden relative group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-50"></div>
+                        <div class="relative z-10">
+                            <h3 class="font-headline-md text-headline-md text-primary mb-sm text-2xl">
+                                ΔH = H produtos - H reagentes
+                            </h3>
+                            <p class="text-on-surface-variant font-body-md text-body-md leading-relaxed">
+                                A variacao de entalpia (ΔH) é calculada subtraindo a energia dos reagentes da energia dos produtos.
+                                Se o resultado é negativo, a reacao liberou calor. Se é positivo, a reacao absorveu calor.
+                            </p>
+                        </div>
+                        <div class="mt-lg flex items-center gap-sm">
+                            <span class="material-symbols-outlined text-primary" data-icon="calculate">calculate</span>
+                            <span class="font-label-sm text-label-sm uppercase tracking-tighter text-outline">Formula Fundamental</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Bento Grid: core concepts -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+            
+            <!-- Exothermic Card - Versão Nutrição -->
+            <div class="md:col-span-6 glass-card rounded-xl p-lg energy-gradient-hot flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-md">
+                        <span class="material-symbols-outlined text-error text-4xl" data-icon="local_fire_department">local_fire_department</span>
+                        <div class="bg-error/20 text-error px-sm py-xs rounded font-label-sm text-label-sm">ΔH &lt; 0 (negativo)</div>
+                    </div>
+                    <h2 class="font-headline-md text-headline-md mb-sm">Reacoes Exotermicas</h2>
+                    
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                        Ester, uma reação exotérmica é aquela que LIBERA energia em forma de calor. 
+                        No seu corpo, isso acontece o tempo todo. Quando você digere um alimento, seu corpo está 
+                        quebrando moléculas e liberando a energia que estava armazenada ali. É assim que você 
+                        consegue se movimentar, pensar e manter seu corpo aquecido.
+                    </p>
+                    
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                        <strong class="text-error">Como funciona na prática:</strong> Os alimentos que você come 
+                        (carboidratos, proteínas e gorduras) são formados por moléculas com ligações químicas. 
+                        Seu sistema digestivo quebra essas ligações, e nesse processo a energia é liberada. 
+                        Parte dessa energia vira calor (é por isso que seu corpo se mantém em torno de 36°C) 
+                        e parte vira combustível para suas células funcionarem.
+                    </p>
+                    
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                        <strong class="text-error">Metabolismo e termogênese:</strong> Quanto mais reações exotérmicas 
+                        seu corpo realiza, maior é o seu gasto energético. Alguns alimentos, como pimenta, gengibre 
+                        e chá verde, estimulam essas reações - é o que chamamos de termogênicos. Por isso, eles 
+                        ajudam no processo de emagrecimento: aumentam a produção de calor e o corpo gasta mais energia.
+                    </p>
+                    
+                    <div class="mt-3 mb-3">
+                        <p class="font-body-md text-body-md text-error font-semibold mb-1">Relação direta com a Nutrição:</p>
+                        <p class="font-body-md text-body-md text-on-surface-variant">
+                            Quando uma pessoa consome mais proteínas, por exemplo, seu corpo realiza reações exotérmicas mais intensas para digeri-las. 
+                            Isso significa que o gasto calórico aumenta. Já os carboidratos fornecem energia rápida, liberando calor de forma imediata 
+                            - ideal antes de exercícios físicos.
+                        </p>
+                    </div>
+                    
+                    <ul class="space-y-sm mt-3">
+                        <li class="flex items-center gap-base text-body-md">
+                            <span class="material-symbols-outlined text-error scale-75" data-icon="check_circle">check_circle</span>
+                            <span>Digestão de alimentos (produção de energia e calor corporal)</span>
+                        </li>
+                        <li class="flex items-center gap-base text-body-md">
+                            <span class="material-symbols-outlined text-error scale-75" data-icon="check_circle">check_circle</span>
+                            <span>Exercício físico (contração muscular e gasto energético)</span>
+                        </li>
+                        <li class="flex items-center gap-base text-body-md">
+                            <span class="material-symbols-outlined text-error scale-75" data-icon="check_circle">check_circle</span>
+                            <span>Respiração celular (produção de ATP - energia das células)</span>
+                        </li>
+                        <li class="flex items-center gap-base text-body-md">
+                            <span class="material-symbols-outlined text-error scale-75" data-icon="check_circle">check_circle</span>
+                            <span>Consumo de proteínas (alto gasto energético na digestão)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Endothermic Card -->
+            <div class="md:col-span-6 glass-card rounded-xl p-lg energy-gradient-cold flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-md">
+                        <span class="material-symbols-outlined text-secondary-container text-4xl" data-icon="ac_unit">ac_unit</span>
+                        <div class="bg-secondary-container/20 text-secondary-container px-sm py-xs rounded font-label-sm text-label-sm">ΔH &gt; 0 (positivo)</div>
+                    </div>
+                    <h2 class="font-headline-md text-headline-md mb-sm">Reacoes Endotermicas</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                        Ester, uma reacao endotermica absorve calor do ambiente. Ao contrario das exotermicas, essas reacoes precisam receber energia para acontecer.
+                        A energia dos produtos é MAIOR do que a energia dos reagentes, e essa energia extra vem do ambiente ao redor.
+                    </p>
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                        Um exemplo que voce conhece: a fotossintese realizada pelas plantas. As plantas absorvem energia da luz solar para produzir glicose.
+                        Outro exemplo do seu cotidiano: o derretimento do gelo. O gelo precisa absorver calor do ambiente para se transformar em agua liquida.
+                        Quando voce sua, a evaporacao da agua na sua pele absorve calor, dando a sensacao de refrescancia.
+                    </p>
+                    
+                    <div class="mt-3 mb-3">
+                        <p class="font-body-md text-body-md text-secondary-container font-semibold mb-1">Relação direta com a Nutrição:</p>
+                        <p class="font-body-md text-body-md text-on-surface-variant">
+                            Quando uma pessoa esta com febre, o corpo dela esta passando por reacoes endotermicas para combater a infeccao. 
+                            Alimentos consumidos gelados (como sorvete ou agua gelada) precisam ser aquecidos ate a temperatura corporal, 
+                            e esse processo absorve calor do corpo - o que significa que seu corpo gasta calorias apenas para esquentar o que voce comeu.
+                        </p>
+                    </div>
+                    
+                    <ul class="space-y-sm mt-3">
+                        <li class="flex items-center gap-base text-body-md">
+                            <span class="material-symbols-outlined text-secondary-container scale-75" data-icon="add_circle">add_circle</span>
+                            <span>Fotossintese (plantas absorvem luz solar)</span>
+                        </li>
+                        <li class="flex items-center gap-base text-body-md">
+                            <span class="material-symbols-outlined text-secondary-container scale-75" data-icon="add_circle">add_circle</span>
+                            <span>Evaporacao da agua (suor refresca o corpo)</span>
+                        </li>
+                        <li class="flex items-center gap-base text-body-md">
+                            <span class="material-symbols-outlined text-secondary-container scale-75" data-icon="add_circle">add_circle</span>
+                            <span>Derretimento de gelo (absorve calor da bebida)</span>
+                        </li>
+                        <li class="flex items-center gap-base text-body-md">
+                            <span class="material-symbols-outlined text-secondary-container scale-75" data-icon="add_circle">add_circle</span>
+                            <span>Cozimento de alimentos (absorve calor do forno)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Hess's Law Card - ocupando toda a largura (col-span-12) -->
+            <div class="md:col-span-12 glass-card rounded-xl p-lg relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-lg opacity-10">
+                    <span class="material-symbols-outlined text-[120px]" data-icon="menu_book">menu_book</span>
+                </div>
+                <div class="relative z-10">
+                    <div class="flex items-center gap-sm mb-md">
+                        <div class="w-2 h-2 bg-primary rounded-full"></div>
+                        <h3 class="font-title-lg text-title-lg uppercase tracking-widest text-primary">Lei de Hess</h3>
+                    </div>
+                    <h4 class="font-headline-md text-headline-md mb-md text-xl">A variacao de entalpia nao depende do caminho</h4>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant mb-lg max-w-4xl leading-relaxed">
+                        Ester, a Lei de Hess afirma que a variacao total de entalpia de uma reacao química depende APENAS dos estados inicial e final, 
+                        independentemente do numero de etapas intermediarias. Isso significa que se uma reacao pode ocorrer em uma unica etapa ou em varias etapas, 
+                        a soma das variacoes de entalpia das etapas intermediarias sera igual a variacao de entalpia da reacao global.
+                    </p>
+                    
+                    <div class="mt-3 mb-4 p-3 bg-primary/5 rounded-lg">
+                        <p class="font-body-md text-body-md text-primary font-semibold mb-1">Relação direta com a Nutrição:</p>
+                        <p class="font-body-md text-body-md text-on-surface-variant">
+                            A Lei de Hess explica como calculamos as calorias de um prato de comida. Se um paciente come arroz, feijao, carne e salada, 
+                            a energia total que ele vai absorver é a SOMA da energia de cada alimento separado. Nao importa se ele comeu tudo junto ou separado, 
+                            a energia total é a mesma. Isso também se aplica ao metabolismo: a energia total que seu corpo gasta em um dia é a soma do 
+                            metabolismo basal + atividades fisicas + digestao dos alimentos.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-md mt-4">
+                        <div class="p-sm bg-surface-container rounded-lg border border-white/5">
+                            <div class="text-primary font-bold mb-xs">Conceito principal</div>
+                            <p class="text-xs text-outline">Entalpia e funcao de estado</p>
+                        </div>
+                        <div class="p-sm bg-surface-container rounded-lg border border-white/5">
+                            <div class="text-primary font-bold mb-xs">Condicao necessaria</div>
+                            <p class="text-xs text-outline">Pressao constante</p>
+                        </div>
+                        <div class="p-sm bg-surface-container rounded-lg border border-white/5">
+                            <div class="text-primary font-bold mb-xs">Unidade de medida</div>
+                            <p class="text-xs text-outline">Joules (J) ou calorias (cal)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Calculator Module -->
+        <section class="glass-card rounded-xl overflow-hidden mb-xl">
+            <div class="bg-surface-container-high px-lg py-md border-b border-white/5 flex justify-between items-center">
+                <h3 class="font-headline-md text-headline-md text-xl">Calculadora de variacao de entalpia</h3>
+                <div class="flex gap-sm">
+                    <span class="px-sm py-xs bg-primary/20 text-primary rounded-full text-xs font-bold uppercase">Ferramenta didatica</span>
+                </div>
+            </div>
+            <div class="p-lg">
+                <p class="text-on-surface-variant text-body-md mb-md text-center max-w-2xl mx-auto">
+                    Para testar o conceito: insira um valor maior no campo "Energia dos reagentes" e um valor menor no campo "Energia dos produtos". 
+                    O resultado ΔH sera negativo, indicando reacao exotermica (liberou calor). 
+                    Faca o inverso para obter um ΔH positivo (absorveu calor).
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-lg max-w-3xl mx-auto mt-4">
+                    <div>
+                        <label class="block font-label-sm text-label-sm text-outline uppercase mb-xs">Energia dos reagentes (Hr)</label>
+                        <input class="w-full bg-[#1A1A1A] border-b-2 border-outline/20 focus:border-primary focus:ring-0 text-on-surface p-sm transition-colors" placeholder="Valor em kJ/mol" type="number" id="hr" />
+                    </div>
+                    <div>
+                        <label class="block font-label-sm text-label-sm text-outline uppercase mb-xs">Energia dos produtos (Hp)</label>
+                        <input class="w-full bg-[#1A1A1A] border-b-2 border-outline/20 focus:border-primary focus:ring-0 text-on-surface p-sm transition-colors" placeholder="Valor em kJ/mol" type="number" id="hp" />
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="calcularDeltaH()" class="w-full h-[46px] bg-primary text-on-primary font-bold uppercase tracking-widest text-xs hover:shadow-[0_0_20px_rgba(0,230,118,0.4)] transition-all">
+                            Calcular ΔH
+                        </button>
+                    </div>
+                </div>
+                <div id="resultadoDeltaH" class="text-center mt-md text-primary font-bold text-lg"></div>
+                <div class="mt-4 p-3 bg-primary/5 rounded-lg text-center">
+                    <p class="text-xs text-primary/80">
+                        Na pratica da nutricao: Hr seria a energia do alimento antes da digestao, Hp seria a energia apos a digestao. 
+                        A diferenca ΔH é a energia que seu corpo realmente aproveita.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-[#0A0A0A] w-full py-12 px-10 border-t border-white/5">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 max-w-screen-2xl mx-auto">
+            <div class="flex flex-col items-center md:items-start">
+                <div class="text-sm font-semibold text-[#00E676] mb-2 font-['Space_Grotesk']">
+                    Ester Maria — Universidade do Distrito Federal
+                </div>
+                <div class="font-['Space_Grotesk'] text-xs uppercase tracking-widest text-gray-600">
+                    © 2024 Ester Maria - Nutrição UnDF.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function calcularDeltaH() {
+            let hr = parseFloat(document.getElementById('hr').value);
+            let hp = parseFloat(document.getElementById('hp').value);
+            let resultadoDiv = document.getElementById('resultadoDeltaH');
+            
+            if (isNaN(hr) || isNaN(hp)) {
+                resultadoDiv.innerHTML = 'Aviso: preencha os dois campos com valores numericos.';
+                resultadoDiv.className = 'text-center mt-md text-error font-bold text-lg';
+                return;
+            }
+            
+            let deltaH = hp - hr;
+            
+            if (deltaH < 0) {
+                resultadoDiv.innerHTML = 'ΔH = ' + deltaH.toFixed(2) + ' kJ/mol  ->  Reacao exotermica: liberou calor. (ΔH negativo)';
+                resultadoDiv.className = 'text-center mt-md text-error font-bold text-lg';
+            } else if (deltaH > 0) {
+                resultadoDiv.innerHTML = 'ΔH = ' + deltaH.toFixed(2) + ' kJ/mol  ->  Reacao endotermica: absorveu calor. (ΔH positivo)';
+                resultadoDiv.className = 'text-center mt-md text-secondary-container font-bold text-lg';
+            } else {
+                resultadoDiv.innerHTML = 'ΔH = 0  ->  Nao houve troca de calor.';
+                resultadoDiv.className = 'text-center mt-md text-outline font-bold text-lg';
+            }
+        }
+    </script>
+</body>
+</html>

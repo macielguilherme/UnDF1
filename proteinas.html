@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline": "#859585",
+                        "on-tertiary": "#293235",
+                        "secondary-container": "#0068ed",
+                        "background": "#131313",
+                        "on-primary-fixed": "#00210b",
+                        "tertiary-container": "#c1cace",
+                        "surface-tint": "#00e475",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed-variant": "#00429b",
+                        "surface-variant": "#353534",
+                        "tertiary-fixed-dim": "#bfc8cc",
+                        "on-background": "#e5e2e1",
+                        "secondary-fixed-dim": "#b0c6ff",
+                        "primary-fixed": "#62ff96",
+                        "outline-variant": "#3b4a3d",
+                        "on-primary-fixed-variant": "#005226",
+                        "on-error": "#690005",
+                        "surface-container": "#201f1f",
+                        "surface-container-highest": "#353534",
+                        "on-error-container": "#ffdad6",
+                        "inverse-primary": "#006d35",
+                        "secondary-fixed": "#d9e2ff",
+                        "primary-container": "#00e676",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary": "#002d6e",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#00612e",
+                        "on-surface": "#e5e2e1",
+                        "on-tertiary-fixed-variant": "#3f484c",
+                        "surface-bright": "#393939",
+                        "on-tertiary-container": "#4c5559",
+                        "on-surface-variant": "#bacbb9",
+                        "tertiary": "#dde6ea",
+                        "on-secondary-fixed": "#001945",
+                        "on-primary": "#003918",
+                        "surface": "#131313",
+                        "on-tertiary-fixed": "#141d20",
+                        "secondary": "#b0c6ff",
+                        "inverse-surface": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#dbe4e8",
+                        "surface-container-low": "#1c1b1b",
+                        "primary": "#75ff9e",
+                        "primary-fixed-dim": "#00e475",
+                        "on-secondary-container": "#f2f3ff",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-dim": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "margin": "32px",
+                        "xl": "64px",
+                        "base": "8px",
+                        "md": "24px",
+                        "sm": "12px",
+                        "lg": "40px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Space Grotesk"],
+                        "body-lg": ["Manrope"],
+                        "label-sm": ["Manrope"],
+                        "display-lg": ["Space Grotesk"],
+                        "title-lg": ["Manrope"],
+                        "body-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "title-lg": ["22px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #e5e2e1;
+        }
+        .glass-card {
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .molecular-bg {
+            background-image: radial-gradient(circle at 2px 2px, rgba(0, 230, 118, 0.05) 1px, transparent 0);
+            background-size: 32px 32px;
+        }
+    </style>
+</head>
+<body class="molecular-bg font-body-md selection:bg-primary selection:text-on-primary">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 bg-[#0A0A0A]/80 backdrop-blur-xl border-b border-white/5 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+        <div class="flex justify-between items-center px-10 h-16 w-full max-w-screen-2xl mx-auto">
+            <div class="text-lg font-bold text-[#00E676] tracking-widest uppercase font-['Space_Grotesk']">
+                Ester Maria (UnDF)
+            </div>
+            <div class="hidden md:flex items-center gap-base">
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-gray-400 hover:text-[#00E676] px-4 cursor-pointer active:opacity-70 transition-all duration-300" href="index.html">Home</a>
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-gray-400 hover:text-[#00E676] px-4 cursor-pointer active:opacity-70 transition-all duration-300" href="entalpia.html">Entalpia</a>
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-gray-400 hover:text-[#00E676] px-4 cursor-pointer active:opacity-70 transition-all duration-300" href="gibbs.html">Gibbs</a>
+                <a class="font-['Space_Grotesk'] font-medium tracking-tight text-[#00E676] border-b-2 border-[#00E676] pb-1 cursor-pointer active:opacity-70 transition-all duration-300" href="proteinas.html">Proteínas</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-20 px-10 max-w-screen-2xl mx-auto">
+        <!-- Hero Section -->
+        <header class="mb-lg">
+            <div class="grid grid-cols-12 gap-gutter items-center">
+                <div class="col-span-12 lg:col-span-7">
+                    <span class="inline-block px-sm py-xs bg-primary/10 text-primary border border-primary/20 rounded-full font-label-sm text-label-sm mb-sm uppercase tracking-widest">Bioquímica Nutricional</span>
+                    <h1 class="font-display-lg text-display-lg text-on-background mb-md">Proteínas: <span class="text-primary-container">A Arquitetura da Vida</span></h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                        Ester, proteínas são as moléculas mais importantes para a vida. Elas representam cerca de 50% a 80% do peso seco das células. 
+                        O nome "proteína" vem do grego "proteios", que significa "a primeira" ou "a mais importante" - e não é à toa!
+                    </p>
+                    <div class="mt-4 p-4 bg-primary/10 rounded-lg">
+                        <p class="font-body-md text-body-md text-primary-container font-semibold">
+                            Como isso se aplica à nutrição? Tudo que você constrói no corpo usa proteínas: músculos, pele, cabelos, unhas, enzimas digestivas, hormônios e anticorpos. 
+                            Como nutricionista, você vai avaliar se os pacientes estão consumindo proteína suficiente para todas essas funções.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-span-12 lg:col-span-5 relative">
+                    <div class="glass-card p-lg rounded-xl overflow-hidden relative group text-center">
+                        <span class="material-symbols-outlined text-primary text-7xl opacity-30 absolute top-4 right-4">grain</span>
+                        <div class="relative z-10">
+                            <div class="text-primary font-display-lg text-5xl mb-2">50-80%</div>
+                            <p class="text-on-surface-variant font-body-md text-body-md">do peso seco da célula</p>
+                            <div class="mt-4 pt-4 border-t border-white/10">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <div class="text-primary text-2xl font-bold">20</div>
+                                        <p class="text-xs text-outline">AMINOÁCIDOS</p>
+                                    </div>
+                                    <div>
+                                        <div class="text-primary text-2xl font-bold">9</div>
+                                        <p class="text-xs text-outline">ESSENCIAIS</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- O que são Proteínas? -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+            <div class="md:col-span-12 glass-card rounded-xl p-lg border-l-4 border-primary">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-primary text-3xl">science</span>
+                    <h2 class="font-headline-md text-headline-md text-xl">O que são Proteínas?</h2>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Ester, imagine que seu corpo é uma casa. As proteínas são os tijolos, as vigas, o cimento e até os eletrodomésticos. 
+                    Tudo que dá estrutura e forma à casa são as proteínas.
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    As proteínas são macromoléculas formadas por carbono (C), hidrogênio (H), oxigênio (O), nitrogênio (N) e enxofre (S). 
+                    São formadas pela união de moléculas menores chamadas AMINOÁCIDOS, ligados entre si por LIGAÇÕES PEPTÍDICAS.
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Existem 20 tipos diferentes de aminoácidos que se combinam em ordens variadas para formar proteínas diferentes - 
+                    como um alfabeto de 20 letras que pode formar infinitas palavras (proteínas). A sequência específica determina a função de cada proteína.
+                </p>
+                <div class="mt-3 p-2 bg-primary/10 rounded-lg">
+                    <p class="text-xs text-primary/80">Resumo: Proteínas = tijolos do corpo. Formadas por 20 aminoácidos ligados em sequência.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Funções das Proteínas (baseado no material) -->
+        <section class="mb-xl">
+            <div class="flex items-end justify-between mb-lg border-b border-white/5 pb-sm">
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-on-background uppercase tracking-tight">Funções Biológicas das Proteínas</h2>
+                    <p class="text-on-surface-variant font-body-md">As proteínas têm as mais diversas e versáteis funções no organismo</p>
+                </div>
+                
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                <!-- Catalisadores -->
+                <div class="glass-card p-md rounded-xl">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-md border border-primary/20">
+                        <span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+                    </div>
+                    <h3 class="font-title-lg text-title-lg mb-sm">Catalisadores (Enzimas)</h3>
+                    <p class="font-body-md text-on-surface-variant">Aceleram reações químicas. Sem enzimas, a digestão levaria dias. Ex: tripsina, amilase.</p>
+                </div>
+                <!-- Transporte -->
+                <div class="glass-card p-md rounded-xl">
+                    <div class="w-12 h-12 bg-secondary-container/10 rounded-lg flex items-center justify-center mb-md border border-secondary-container/20">
+                        <span class="material-symbols-outlined text-secondary" data-icon="local_shipping">local_shipping</span>
+                    </div>
+                    <h3 class="font-title-lg text-title-lg mb-sm">Transporte</h3>
+                    <p class="font-body-md text-on-surface-variant">Carregam oxigênio (hemoglobina), gorduras e vitaminas pelo sangue.</p>
+                </div>
+                <!-- Estrutural -->
+                <div class="glass-card p-md rounded-xl">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-md border border-primary/20">
+                        <span class="material-symbols-outlined text-primary" data-icon="architecture">architecture</span>
+                    </div>
+                    <h3 class="font-title-lg text-title-lg mb-sm">Estrutural</h3>
+                    <p class="font-body-md text-on-surface-variant">Dão forma e sustentação. Ex: colágeno (pele), elastina, queratina (cabelo, unhas).</p>
+                </div>
+                <!-- Contração muscular -->
+                <div class="glass-card p-md rounded-xl">
+                    <div class="w-12 h-12 bg-secondary-container/10 rounded-lg flex items-center justify-center mb-md border border-secondary-container/20">
+                        <span class="material-symbols-outlined text-secondary" data-icon="fitness_center">fitness_center</span>
+                    </div>
+                    <h3 class="font-title-lg text-title-lg mb-sm">Contração muscular</h3>
+                    <p class="font-body-md text-on-surface-variant">Actina e miosina - proteínas responsáveis pelos movimentos do corpo.</p>
+                </div>
+                <!-- Defesa -->
+                <div class="glass-card p-md rounded-xl">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-md border border-primary/20">
+                        <span class="material-symbols-outlined text-primary" data-icon="shield">shield</span>
+                    </div>
+                    <h3 class="font-title-lg text-title-lg mb-sm">Defesa (Imunidade)</h3>
+                    <p class="font-body-md text-on-surface-variant">Anticorpos protegem contra vírus e bactérias. Imunoglobulinas combatem infecções.</p>
+                </div>
+                <!-- Reguladora -->
+                <div class="glass-card p-md rounded-xl">
+                    <div class="w-12 h-12 bg-secondary-container/10 rounded-lg flex items-center justify-center mb-md border border-secondary-container/20">
+                        <span class="material-symbols-outlined text-secondary" data-icon="tune">tune</span>
+                    </div>
+                    <h3 class="font-title-lg text-title-lg mb-sm">Reguladora (Hormônios)</h3>
+                    <p class="font-body-md text-on-surface-variant">Insulina regula a glicose no sangue. Hormônios controlam funções corporais.</p>
+                </div>
+                <!-- Reserva energética -->
+                <div class="glass-card p-md rounded-xl">
+                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-md border border-primary/20">
+                        <span class="material-symbols-outlined text-primary" data-icon="energy">energy</span>
+                    </div>
+                    <h3 class="font-title-lg text-title-lg mb-sm">Reserva energética</h3>
+                    <p class="font-body-md text-on-surface-variant">Em situações extremas, o corpo pode quebrar proteínas para obter energia.</p>
+                </div>
+                <!-- Nutritiva -->
+                <div class="glass-card p-md rounded-xl">
+                    <div class="w-12 h-12 bg-secondary-container/10 rounded-lg flex items-center justify-center mb-md border border-secondary-container/20">
+                        <span class="material-symbols-outlined text-secondary" data-icon="nutrition">nutrition</span>
+                    </div>
+                    <h3 class="font-title-lg text-title-lg mb-sm">Nutritiva</h3>
+                    <p class="font-body-md text-on-surface-variant">Ovoalbumina (clara do ovo) nutre o embrião. Caseína do leite nutre o recém-nascido.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aminoácidos Essenciais -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+            <div class="md:col-span-12 glass-card rounded-xl p-lg border-l-4 border-secondary-container">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-secondary-container text-3xl">menu_book</span>
+                    <h2 class="font-headline-md text-headline-md text-xl">Aminoácidos Essenciais: O que você PRECISA comer</h2>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Ester, dos 20 aminoácidos que existem, o corpo humano consegue PRODUZIR 11 deles sozinho. 
+                    Os outros 9 são chamados de ESSENCIAIS porque você PRECISA obtê-los através da alimentação.
+                </p>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mt-3">
+                    <div class="p-2 bg-surface-container rounded-lg text-center border border-primary/20">
+                        <span class="text-primary font-bold">Histidina</span>
+                    </div>
+                    <div class="p-2 bg-surface-container rounded-lg text-center border border-primary/20">
+                        <span class="text-primary font-bold">Isoleucina</span>
+                    </div>
+                    <div class="p-2 bg-surface-container rounded-lg text-center border border-primary/20">
+                        <span class="text-primary font-bold">Leucina</span>
+                    </div>
+                    <div class="p-2 bg-surface-container rounded-lg text-center border border-primary/20">
+                        <span class="text-primary font-bold">Lisina</span>
+                    </div>
+                    <div class="p-2 bg-surface-container rounded-lg text-center border border-primary/20">
+                        <span class="text-primary font-bold">Metionina</span>
+                    </div>
+                    <div class="p-2 bg-surface-container rounded-lg text-center border border-primary/20">
+                        <span class="text-primary font-bold">Fenilalanina</span>
+                    </div>
+                    <div class="p-2 bg-surface-container rounded-lg text-center border border-primary/20">
+                        <span class="text-primary font-bold">Treonina</span>
+                    </div>
+                    <div class="p-2 bg-surface-container rounded-lg text-center border border-primary/20">
+                        <span class="text-primary font-bold">Triptofano</span>
+                    </div>
+                    <div class="p-2 bg-surface-container rounded-lg text-center border border-primary/20">
+                        <span class="text-primary font-bold">Valina</span>
+                    </div>
+                </div>
+                <div class="mt-4 p-3 bg-secondary-container/10 rounded-lg">
+                    <p class="font-body-md text-body-md text-secondary-container/90 font-semibold">
+                        Onde encontrar? Carnes, peixes, ovos, leite e derivados têm TODOS os aminoácidos essenciais (proteína completa). 
+                        Vegetarianos precisam combinar fontes como arroz + feijão, ou soja + cereais para obter todos.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estruturas das Proteínas -->
+        <section class="mb-xl">
+            <h2 class="font-headline-md text-headline-md text-on-background mb-lg">Hierarquia Estrutural das Proteínas</h2>
+            <div class="grid grid-cols-12 gap-gutter">
+                <!-- Estrutura Primária -->
+                <div class="col-span-12 lg:col-span-3 glass-card p-lg rounded-xl">
+                    <div class="text-primary font-display-lg text-headline-md opacity-30 mb-2">01</div>
+                    <h3 class="font-headline-md text-headline-md mb-md text-lg">Estrutura Primária</h3>
+                    <p class="font-body-md text-on-surface-variant leading-relaxed">
+                        É a SEQUÊNCIA LINEAR de aminoácidos. Como um colar de contas em uma ordem específica. 
+                        Essa ordem é determinada pelo seu DNA. Define todas as outras estruturas.
+                    </p>
+                    <div class="mt-3 p-2 bg-surface-container-highest rounded border border-white/5 font-mono text-xs text-primary-fixed break-all">
+                        MET-ALA-GLY-THR-PRO-LYS-VAL-ARG
+                    </div>
+                </div>
+
+                <!-- Estrutura Secundária -->
+                <div class="col-span-12 lg:col-span-3 glass-card p-lg rounded-xl">
+                    <div class="text-primary font-display-lg text-headline-md opacity-30 mb-2">02</div>
+                    <h3 class="font-headline-md text-headline-md mb-md text-lg">Estrutura Secundária</h3>
+                    <p class="font-body-md text-on-surface-variant leading-relaxed">
+                        Dobramentos LOCAIS da cadeia. Dois formatos principais: Alfa-Hélice (espiral) e Folha-Beta (sanfonada). 
+                        Estabilizados por PONTES DE HIDROGÊNIO.
+                    </p>
+                    <div class="flex gap-md mt-3">
+                        <span class="px-2 py-1 bg-primary/20 text-primary-fixed rounded-full text-xs font-bold">α-hélice</span>
+                        <span class="px-2 py-1 bg-secondary-container/20 text-secondary rounded-full text-xs font-bold">β-folha</span>
+                    </div>
+                </div>
+
+                <!-- Estrutura Terciária -->
+                <div class="col-span-12 lg:col-span-3 glass-card p-lg rounded-xl">
+                    <div class="text-primary font-display-lg text-headline-md opacity-30 mb-2">03</div>
+                    <h3 class="font-headline-md text-headline-md mb-md text-lg">Estrutura Terciária</h3>
+                    <p class="font-body-md text-on-surface-variant leading-relaxed">
+                        Arranjo TRIDIMENSIONAL COMPLETO da proteína. É aqui que a proteína ganha sua FORMA FUNCIONAL. 
+                        Interações hidrofóbicas e pontes dissulfeto determinam essa forma.
+                    </p>
+                    <div class="flex items-center gap-base mt-2">
+                        <span class="material-symbols-outlined text-primary text-sm">check_circle</span>
+                        <span class="font-label-sm text-label-sm">Forma 3D única</span>
+                    </div>
+                </div>
+
+                <!-- Estrutura Quaternária -->
+                <div class="col-span-12 lg:col-span-3 glass-card p-lg rounded-xl border-l-4 border-primary">
+                    <div class="text-primary font-display-lg text-headline-md opacity-30 mb-2">04</div>
+                    <h3 class="font-headline-md text-headline-md mb-md text-lg">Estrutura Quaternária</h3>
+                    <p class="font-body-md text-on-surface-variant leading-relaxed">
+                        Associação de MÚLTIPLAS cadeias proteicas (subunidades). 
+                        Exemplo: HEMOGLOBINA, composta por 4 cadeias (2α + 2β) que transportam oxigênio.
+                    </p>
+                    <div class="flex items-center gap-base mt-2">
+                        <span class="material-symbols-outlined text-secondary text-sm">hub</span>
+                        <span class="font-label-sm text-label-sm">Complexos multiméricos</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Classificação das Proteínas -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+            <div class="md:col-span-6 glass-card rounded-xl p-lg border-l-4 border-primary">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-primary text-3xl">water_drop</span>
+                    <h2 class="font-headline-md text-headline-md text-xl">Quanto à Solubilidade</h2>
+                </div>
+                <div class="space-y-3">
+                    <div class="p-2 bg-surface-container rounded-lg">
+                        <span class="font-bold text-primary">Albuminas</span>
+                        <p class="text-sm text-on-surface-variant">Solúveis em água. Ex: albumina do ovo, albumina do sangue.</p>
+                    </div>
+                    <div class="p-2 bg-surface-container rounded-lg">
+                        <span class="font-bold text-primary">Globulinas</span>
+                        <p class="text-sm text-on-surface-variant">Insolúveis em água, solúveis em sal. Ex: anticorpos.</p>
+                    </div>
+                    <div class="p-2 bg-surface-container rounded-lg">
+                        <span class="font-bold text-primary">Prolaminas</span>
+                        <p class="text-sm text-on-surface-variant">Solúveis em álcool. Ex: gliadina (trigo), zeína (milho).</p>
+                    </div>
+                    <div class="p-2 bg-surface-container rounded-lg">
+                        <span class="font-bold text-primary">Escleroproteínas (Fibrosas)</span>
+                        <p class="text-sm text-on-surface-variant">Insolúveis em água, função estrutural. Ex: colágeno, queratina, elastina.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-6 glass-card rounded-xl p-lg border-l-4 border-secondary-container">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-secondary-container text-3xl">category</span>
+                    <h2 class="font-headline-md text-headline-md text-xl">Quanto à Composição</h2>
+                </div>
+                <div class="space-y-3">
+                    <div class="p-2 bg-surface-container rounded-lg">
+                        <span class="font-bold text-primary">Proteínas Simples</span>
+                        <p class="text-sm text-on-surface-variant">Formadas APENAS por aminoácidos. Ex: albumina, queratina.</p>
+                    </div>
+                    <div class="p-2 bg-surface-container rounded-lg">
+                        <span class="font-bold text-primary">Proteínas Conjugadas</span>
+                        <p class="text-sm text-on-surface-variant">Apresentam um grupo NÃO PROTÉICO (cofator ou grupo prostético).</p>
+                        <div class="mt-2 pl-3 border-l-2 border-primary">
+                            <p class="text-xs text-outline">Hemeproteínas: hemoglobina (contém ferro)</p>
+                            <p class="text-xs text-outline">Glicoproteínas: contêm açúcar</p>
+                            <p class="text-xs text-outline">Lipoproteínas: contêm gordura</p>
+                            <p class="text-xs text-outline">Fosfoproteínas: contêm fósforo (caseína do leite)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proteínas Fibrosas vs Globulares -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+            <div class="md:col-span-6 glass-card rounded-xl p-lg">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-primary text-3xl">straighten</span>
+                    <h2 class="font-headline-md text-headline-md text-xl">Proteínas Fibrosas</h2>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Forma alongada, como fibras. São INSOLÚVEIS em água. Função predominantemente ESTRUTURAL.
+                </p>
+                <ul class="space-y-sm">
+                    <li class="flex items-center gap-base text-body-md">
+                        <span class="material-symbols-outlined text-primary scale-75">check_circle</span>
+                        <span>α-queratina: cabelo, unhas, pele, pelos, cascos</span>
+                    </li>
+                    <li class="flex items-center gap-base text-body-md">
+                        <span class="material-symbols-outlined text-primary scale-75">check_circle</span>
+                        <span>β-queratina: penas, bicos, garras</span>
+                    </li>
+                    <li class="flex items-center gap-base text-body-md">
+                        <span class="material-symbols-outlined text-primary scale-75">check_circle</span>
+                        <span>Colágeno: sustentação da pele, ossos, tendões</span>
+                    </li>
+                    <li class="flex items-center gap-base text-body-md">
+                        <span class="material-symbols-outlined text-primary scale-75">check_circle</span>
+                        <span>Elastina: elasticidade da pele e vasos sanguíneos</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-6 glass-card rounded-xl p-lg">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-secondary-container text-3xl">circle</span>
+                    <h2 class="font-headline-md text-headline-md text-xl">Proteínas Globulares</h2>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Forma esférica, compacta. São SOLÚVEIS em água. Funções DINÂMICAS e versáteis.
+                </p>
+                <ul class="space-y-sm">
+                    <li class="flex items-center gap-base text-body-md">
+                        <span class="material-symbols-outlined text-secondary-container scale-75">check_circle</span>
+                        <span>Hemoglobina: transporte de oxigênio</span>
+                    </li>
+                    <li class="flex items-center gap-base text-body-md">
+                        <span class="material-symbols-outlined text-secondary-container scale-75">check_circle</span>
+                        <span>Enzimas: aceleram reações químicas</span>
+                    </li>
+                    <li class="flex items-center gap-base text-body-md">
+                        <span class="material-symbols-outlined text-secondary-container scale-75">check_circle</span>
+                        <span>Anticorpos: defesa do organismo</span>
+                    </li>
+                    <li class="flex items-center gap-base text-body-md">
+                        <span class="material-symbols-outlined text-secondary-container scale-75">check_circle</span>
+                        <span>Hormônios proteicos: insulina, glucagon</span>
+                    </li>
+                    <li class="flex items-center gap-base text-body-md">
+                        <span class="material-symbols-outlined text-secondary-container scale-75">check_circle</span>
+                        <span>Albumina: transporte e manutenção da pressão osmótica</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Desnaturação e Alimentos Ricos em Proteínas -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+            <div class="md:col-span-6 glass-card rounded-xl p-lg border-l-4 border-primary">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-primary text-3xl">local_fire_department</span>
+                    <h2 class="font-headline-md text-headline-md text-xl">Desnaturação Proteica</h2>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    Ester, desnaturação é quando a proteína PERDE sua forma tridimensional (estruturas secundária, terciária ou quaternária) 
+                    mas mantém sua estrutura primária. Quando isso acontece, a proteína PERDE sua função biológica.
+                </p>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                    <strong class="text-primary">O que causa desnaturação? </strong> Calor (cozimento), ácidos (vinagre, limão), sais, agitação.
+                </p>
+                <div class="mt-3 p-2 bg-primary/10 rounded-lg">
+                    <p class="text-xs text-primary/80">Exemplo prático: A clara do ovo é transparente líquida. Quando você frita ou cozinha, ela fica branca sólida - isso é desnaturação!</p>
+                </div>
+            </div>
+
+            <div class="md:col-span-6 glass-card rounded-xl p-lg border-l-4 border-secondary-container">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-secondary-container text-3xl">restaurant</span>
+                    <h2 class="font-headline-md text-headline-md text-xl">Alimentos Ricos em Proteínas</h2>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="p-2 bg-surface-container rounded-lg">
+                        <span class="font-bold text-primary">Origem Animal</span>
+                        <p class="text-sm text-on-surface-variant mt-1">Carnes, frango, peixe, ovos, leite, queijo, iogurte</p>
+                        <p class="text-xs text-primary/70 mt-1">✓ Proteína COMPLETA (todos os aminoácidos essenciais)</p>
+                        <p class="text-xs text-primary/70">✓ Boa digestibilidade</p>
+                    </div>
+                    <div class="p-2 bg-surface-container rounded-lg">
+                        <span class="font-bold text-primary">Origem Vegetal</span>
+                        <p class="text-sm text-on-surface-variant mt-1">Feijão, lentilha, grão-de-bico, soja, tofu, quinoa, castanhas</p>
+                        <p class="text-xs text-primary/70 mt-1">⚠ Proteína INCOMPLETA (falta 1+ aminoácidos essenciais)</p>
+                        <p class="text-xs text-primary/70">⚠ Menor digestibilidade</p>
+                        <p class="text-xs text-primary/70 mt-1">💡 Dica: arroz + feijão formam proteína completa!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Necessidade Diária -->
+        <section class="glass-card rounded-xl overflow-hidden mb-xl">
+            <div class="bg-surface-container-high px-lg py-md border-b border-white/5 flex justify-between items-center">
+                <h3 class="font-headline-md text-headline-md text-xl">Recomendação Diária de Proteína</h3>
+                <div class="flex gap-sm">
+                    <span class="px-sm py-xs bg-primary/20 text-primary rounded-full text-xs font-bold uppercase">Guia para Nutrição</span>
+                </div>
+            </div>
+            <div class="p-lg">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-lg">
+                    <div class="text-center p-3 bg-surface-container rounded-lg">
+                        <span class="text-primary text-3xl font-bold">0.8</span>
+                        <span class="text-on-surface-variant"> g/kg/dia</span>
+                        <p class="text-sm text-on-surface-variant mt-1">Adulto saudável (mínimo)</p>
+                    </div>
+                    <div class="text-center p-3 bg-surface-container rounded-lg border border-primary/30">
+                        <span class="text-primary text-3xl font-bold">1.2-1.7</span>
+                        <span class="text-on-surface-variant"> g/kg/dia</span>
+                        <p class="text-sm text-on-surface-variant mt-1">Atletas e praticantes de atividade física</p>
+                    </div>
+                    <div class="text-center p-3 bg-surface-container rounded-lg">
+                        <span class="text-primary text-3xl font-bold">1.5-2.0</span>
+                        <span class="text-on-surface-variant"> g/kg/dia</span>
+                        <p class="text-sm text-on-surface-variant mt-1">Feridas, queimaduras, pós-cirúrgico</p>
+                    </div>
+                    <div class="text-center p-3 bg-surface-container rounded-lg">
+                        <span class="text-primary text-3xl font-bold">1.0-1.2</span>
+                        <span class="text-on-surface-variant"> g/kg/dia</span>
+                        <p class="text-sm text-on-surface-variant mt-1">Gestantes e lactantes</p>
+                    </div>
+                </div>
+                <div class="mt-4 p-3 bg-primary/5 rounded-lg text-center">
+                    <p class="text-xs text-primary/80">
+                        Exemplo prático: Uma paciente de 60kg precisa de pelo menos 48g de proteína por dia (0,8 × 60 = 48g).<br>
+                        ✓ 1 ovo = 6g de proteína | ✓ 100g de frango = 30g | ✓ 1 copo de leite = 7g | ✓ 1 colher de feijão = 3g
+                    </p>
+                </div>
+            </div>
+        </section>  
+    </main>
+
+    <footer class="bg-[#0A0A0A] w-full py-12 px-10 border-t border-white/5 mt-10">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6 max-w-screen-2xl mx-auto">
+            <div class="flex flex-col items-center md:items-start">
+                <div class="text-sm font-semibold text-[#00E676] mb-2 font-['Space_Grotesk']">
+                    Ester Maria — Universidade do Distrito Federal
+                </div>
+                <div class="font-['Space_Grotesk'] text-xs uppercase tracking-widest text-gray-600">
+                    Material desenvolvido para Ester Maria — Nutrição UnDF
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
